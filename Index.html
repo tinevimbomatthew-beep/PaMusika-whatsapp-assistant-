@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaMusika Assistant</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7f5;
+      color: #17231b;
+    }
+
+    header {
+      background: #087c45;
+      color: white;
+      padding: 22px;
+    }
+
+    header h1 {
+      font-size: 25px;
+    }
+
+    header p {
+      margin-top: 7px;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 25px auto;
+      padding: 15px;
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .welcome h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #0000000d;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #68736b;
+      font-size: 13px;
+    }
+
+    .assistant {
+      margin-top: 25px;
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      background: #087c45;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    #response {
+      margin-top: 15px;
+      color: #087c45;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>PaMusika Assistant</h1>
+  <p>Your business, managed smarter.</p>
+</header>
+
+<main>
+
+  <section class="welcome">
+    <h2>Welcome to PaMusika</h2>
+    <p>Your marketplace business assistant dashboard.</p>
+  </section>
+
+  <section class="grid">
+
+    <div class="card">
+      <h3>Businesses</h3>
+      <p>Manage registered businesses.</p>
+    </div>
+
+    <div class="card">
+      <h3>Products</h3>
+      <p>Manage products and services.</p>
+    </div>
+
+    <div class="card">
+      <h3>Customers</h3>
+      <p>Understand your customers.</p>
+    </div>
+
+    <div class="card">
+      <h3>Sales</h3>
+      <p>Monitor business activity.</p>
+    </div>
+
+  </section>
+
+  <section class="assistant">
+    <h2>Ask PaMusika Assistant</h2>
+    <p>What would you like help with today?</p>
+
+    <input
+      id="question"
+      type="text"
+      placeholder="Ask about your business..."
+    >
+
+    <button onclick="askAssistant()">Ask Assistant</button>
+
+    <p id="response"></p>
+  </section>
+
+</main>
+
+<script>
+  async function askAssistant() {
+    const question = document.getElementById("question").value.trim();
+    const response = document.getElementById("response");
+
+    if (!question) {
+      response.textContent = "Please enter a question.";
+      return;
+    }
+
+    response.textContent = "Your assistant is being prepared.";
+
+  }
+</script>
+
+</body>
+</html>
